@@ -101,7 +101,7 @@
             "name": "چرا فایل آزمون‌ها مستقیماً روی این وب‌سایت قرار نگرفته است؟",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "این صفحه صرفاً برای معرفی ساختارمند و دسترسی سریع معلمان از طریق جست‌وجوی گوگل ساخته شده است. برای جلوگیری از پخش فایل‌های قدیمی و حفظ سادگی دسترسی روی موبایل، همه‌ی فایل‌ها فقط از ربات @Ebtedaieibot و کانال @ebtedaiei ارائه می‌شوند."
+              "text": "این صفحه برای معرفی و دسترسی سریع معلمان از جست‌وجوی گوگل ساخته شده و فقط نمونه آزمون ریاضی ششم روی آن قرار دارد. برای جلوگیری از پخش فایل‌های قدیمی و دسترسی ساده‌تر روی موبایل، بقیه‌ی فایل‌ها از ربات @Ebtedaieibot و کانال @ebtedaiei ارائه می‌شوند."
             }
           }
         ]
@@ -909,6 +909,13 @@
       align-items: flex-start;
     }
 
+    .footer-counters {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
     .footer-visits {
       display: inline-flex;
       align-items: center;
@@ -944,6 +951,24 @@
       font-size: 0.78rem;
       line-height: 20px;
       color: var(--primary);
+    }
+
+    .footer-visits-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 19px;
+      height: 20px;
+      padding-inline: 5px;
+      border-radius: 3px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(0, 0, 0, 0.1) 100%), var(--primary);
+      color: #FFFFFF;
+      font-family: Verdana, Geneva, "DejaVu Sans", sans-serif;
+      font-size: 11px;
+      font-weight: 400;
+      line-height: 20px;
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
     }
 
     /* Responsive Breakpoints */
@@ -1009,6 +1034,10 @@
       .footer-links {
         justify-content: flex-end;
       }
+
+      .footer-counters {
+        justify-content: flex-end;
+      }
     }
 
     @media (min-width: 880px) {
@@ -1046,6 +1075,119 @@
 
       .section {
         padding-block: 60px;
+      }
+    }
+    /* Sample Exam */
+    .sample-section {
+      border-block-end: 1px solid var(--border);
+      scroll-margin-top: 76px;
+    }
+
+    .sample-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px 18px;
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .sample-badge {
+      margin-block-end: 12px;
+    }
+
+    .sample-copy h2 {
+      margin: 0 0 12px;
+    }
+
+    .sample-lead {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 0.98rem;
+      line-height: 1.85;
+      max-width: 56ch;
+    }
+
+    .sample-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-block-start: 22px;
+    }
+
+    .sample-preview {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sample-frame {
+      display: block;
+      width: 100%;
+      max-width: 400px;
+      padding: 8px;
+      border-radius: 14px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 28px rgba(23, 34, 39, 0.08);
+      text-decoration: none;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .sample-frame:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(15, 92, 92, 0.12);
+      border-color: #B9D4D1;
+    }
+
+    .sample-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid #E6ECEF;
+    }
+
+    .sample-caption {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 420px) {
+      .sample-actions .btn {
+        padding-inline: 14px;
+        font-size: 0.9rem;
+        gap: 7px;
+      }
+    }
+
+    @media (min-width: 640px) {
+      .sample-card {
+        padding: 28px;
+      }
+
+      .sample-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+    }
+
+    @media (min-width: 880px) {
+      .sample-card {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        gap: 38px;
+        padding: 34px 36px;
+      }
+
+      .sample-frame {
+        max-width: 390px;
       }
     }
   </style>
@@ -1145,7 +1287,7 @@
           </div>
 
           <p class="hero-note">
-            توجه: هیچ فایل آزمونی روی این صفحه قرار داده نشده است؛ این صفحه فقط معرفی آزمون‌ها و لینک مستقیم به ربات و کانال تلگرام است.
+            توجه: روی این صفحه فقط نمونه آزمون ریاضی ششم قرار دارد؛ بقیه‌ی فایل‌ها در ربات و کانال تلگرام هستند.
           </p>
         </aside>
       </div>
@@ -1288,6 +1430,54 @@
             <a class="btn btn-tg btn-sm" href="https://t.me/Ebtedaieibot" target="_blank" rel="noopener noreferrer">ربات <bdi dir="ltr">@Ebtedaieibot</bdi></a>
             <a class="btn btn-channel btn-sm" href="https://t.me/ebtedaiei" target="_blank" rel="noopener noreferrer">کانال <bdi dir="ltr">@ebtedaiei</bdi></a>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sample Exam -->
+    <section class="section sample-section" id="sample">
+      <div class="container">
+        <div class="sample-card">
+          <div class="sample-copy">
+            <span class="badge badge-soft sample-badge">نمونه سؤال</span>
+            <h2>نمونه آزمون ریاضی ششم نوبت اول ۱۴۰۵</h2>
+            <p class="sample-lead">
+              پیش از دریافت فایل‌ها، صفحه‌ی اول آزمون ریاضی پایه‌ی ششم نوبت اول (فصل‌های ۱ تا ۴، مدت زمان ۷۵ دقیقه) را همین‌جا ببینید. نسخه‌ی کامل ۳ صفحه‌ای <bdi>PDF</bdi> برای بررسی کیفیت صفحه‌آرایی آماده است و فایل <bdi>Word</bdi> خام بدون آیدی و قابل ویرایش را می‌توانید رایگان از ربات تلگرام دریافت کنید.
+            </p>
+
+            <div class="sample-actions">
+              <a class="btn btn-channel" href="riazi6-sample.pdf" target="_blank" rel="noopener">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/>
+                  <path d="M14 2v6h6"/>
+                  <path d="M8 13h8"/>
+                  <path d="M8 17h5"/>
+                </svg>
+                <span>مشاهده <bdi>PDF</bdi> نمونه</span>
+              </a>
+
+              <a class="btn btn-tg" href="https://t.me/Ebtedaieibot" target="_blank" rel="noopener noreferrer">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M9.04 15.44 8.7 20.2c.49 0 .7-.21.95-.46l2.29-2.18 4.74 3.47c.87.48 1.49.23 1.72-.8l3.12-14.6h.01c.28-1.3-.47-1.81-1.32-1.49L1.88 11.16c-1.25.49-1.23 1.18-.21 1.5l4.69 1.46L17.26 7.3c.51-.34.98-.15.6.19z"/>
+                </svg>
+                <span>ورود به ربات برای فایل <bdi>Word</bdi> خام</span>
+              </a>
+            </div>
+          </div>
+
+          <figure class="sample-preview">
+            <a class="sample-frame" href="riazi6-sample.pdf" target="_blank" rel="noopener" aria-label="مشاهده فایل PDF کامل نمونه آزمون ریاضی ششم نوبت اول ۱۴۰۵">
+              <img
+                src="riazi6-sample.png"
+                alt="نمونه آزمون ریاضی ششم نوبت اول ۱۴۰۵، پیش‌نمایش صفحه‌ی اول شامل سؤال‌های جای خالی، صحیح و غلط و وصل‌کردنی"
+                width="1241"
+                height="1754"
+                loading="lazy"
+                decoding="async"
+              >
+            </a>
+            <figcaption class="sample-caption">پیش‌نمایش صفحه‌ی ۱ از ۳ · برای مشاهده‌ی <bdi>PDF</bdi> کامل روی تصویر بزنید</figcaption>
+          </figure>
         </div>
       </div>
     </section>
@@ -1503,7 +1693,7 @@
               <span class="faq-plus" aria-hidden="true">+</span>
             </summary>
             <div class="faq-answer">
-              <p>این صفحه صرفاً برای معرفی ساختارمند و دسترسی سریع معلمان از طریق جست‌وجوی گوگل ساخته شده است. برای جلوگیری از پخش فایل‌های قدیمی و حفظ سادگی دسترسی روی موبایل، همه‌ی فایل‌ها فقط از ربات <bdi dir="ltr">@Ebtedaieibot</bdi> و کانال <bdi dir="ltr">@ebtedaiei</bdi> ارائه می‌شوند.</p>
+              <p>این صفحه برای معرفی و دسترسی سریع معلمان از جست‌وجوی گوگل ساخته شده و فقط نمونه آزمون ریاضی ششم روی آن قرار دارد. برای جلوگیری از پخش فایل‌های قدیمی و دسترسی ساده‌تر روی موبایل، بقیه‌ی فایل‌ها از ربات <bdi dir="ltr">@Ebtedaieibot</bdi> و کانال <bdi dir="ltr">@ebtedaiei</bdi> ارائه می‌شوند.</p>
             </div>
           </details>
         </div>
@@ -1531,7 +1721,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p style="margin: 0;">کاربرگ و آزمون معلمان ابتدایی · طراح آزمون‌ها: محمد بیرامی<br>صفحه‌ی معرفی (بدون میزبانی فایل آزمون)</p>
+      <p style="margin: 0;">کاربرگ و آزمون معلمان ابتدایی · طراح آزمون‌ها: محمد بیرامی<br>صفحه‌ی معرفی (همراه با نمونه سؤال ریاضی ششم)</p>
       <div class="footer-side">
         <div class="footer-links">
           <a href="https://t.me/Ebtedaieibot" target="_blank" rel="noopener noreferrer">ربات <bdi dir="ltr">@Ebtedaieibot</bdi></a>
@@ -1541,14 +1731,73 @@
           <a href="#grade-5">نوبت اول پنجم</a>
           <a href="#faq">سوالات متداول</a>
         </div>
-        <div class="footer-visits">
-          <span class="footer-visits-label">بازدید سایت</span>
-          <a class="footer-visits-link" href="https://hits.sh/beyramame.github.io/ebtedaiei/" target="_blank" rel="noopener noreferrer" aria-label="مشاهده‌ی آمار بازدید سایت">
-            <img class="footer-visits-badge" src="https://hits.sh/beyramame.github.io/ebtedaiei.svg?style=flat&amp;label=%20&amp;color=0F5C5C" alt="شمارنده‌ی بازدید سایت" height="20" loading="lazy" decoding="async">
-          </a>
+        <div class="footer-counters">
+          <div class="footer-visits">
+            <span class="footer-visits-label">بازدید کل</span>
+            <a class="footer-visits-link" href="https://hits.sh/beyramame.github.io/ebtedaiei/" target="_blank" rel="noopener noreferrer" aria-label="مشاهده‌ی آمار بازدید کل سایت">
+              <img class="footer-visits-badge" src="https://hits.sh/beyramame.github.io/ebtedaiei.svg?style=flat&amp;label=%20&amp;color=0F5C5C" alt="شمارنده‌ی بازدید کل سایت" height="20" loading="lazy" decoding="async">
+            </a>
+          </div>
+          <div class="footer-visits">
+            <span class="footer-visits-label">بازدیدکننده یکتا</span>
+            <span class="footer-visits-count" id="unique-visits" dir="ltr" aria-live="polite" aria-label="در حال بارگذاری تعداد بازدیدکننده‌های یکتا">…</span>
+          </div>
         </div>
       </div>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      var el = document.getElementById('unique-visits');
+      if (!el) return;
+
+      var key = 'ebtedaiei_visited';
+      var base = 'https://abacus.jasoncameron.dev';
+      var path = '/beyramame.github.io/ebtedaiei-unique';
+      var visited = false;
+
+      try {
+        visited = window.localStorage.getItem(key) === '1';
+      } catch (e) {
+        visited = false;
+      }
+
+      var url = base + (visited ? '/get' : '/hit') + path;
+
+      function saveVisited() {
+        try {
+          window.localStorage.setItem(key, '1');
+        } catch (e) {}
+      }
+
+      function render(data) {
+        if (data && typeof data.value === 'number' && isFinite(data.value)) {
+          el.textContent = String(data.value);
+          el.setAttribute('aria-label', data.value + ' بازدیدکننده یکتا');
+          return true;
+        }
+        return false;
+      }
+
+      fetch(url, { cache: 'no-store' })
+        .then(function (res) {
+          if (visited && res.status === 404) {
+            return { value: 0 };
+          }
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json();
+        })
+        .then(function (data) {
+          if (render(data) && !visited) {
+            saveVisited();
+          }
+        })
+        .catch(function () {
+          el.textContent = '—';
+          el.setAttribute('aria-label', 'تعداد بازدیدکننده یکتا در دسترس نیست');
+        });
+    })();
+  </script>
 </body>
 </html>
