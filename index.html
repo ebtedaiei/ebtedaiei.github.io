@@ -989,24 +989,6 @@
       white-space: nowrap;
     }
 
-    .footer-visits-link {
-      display: inline-flex;
-      align-items: center;
-      line-height: 0;
-      text-decoration: none;
-      color: var(--primary);
-    }
-
-    .footer-visits-badge {
-      display: block;
-      height: 20px;
-      width: auto;
-      border-radius: 3px;
-      font-size: 0.78rem;
-      line-height: 20px;
-      color: var(--primary);
-    }
-
     .footer-visits-count {
       display: inline-flex;
       align-items: center;
@@ -2505,9 +2487,7 @@
         <div class="footer-counters">
           <div class="footer-visits">
             <span class="footer-visits-label">بازدید کل</span>
-            <a class="footer-visits-link" href="https://hits.sh/beyramame.github.io/ebtedaiei/" target="_blank" rel="noopener noreferrer" aria-label="مشاهده‌ی آمار بازدید کل سایت">
-              <img class="footer-visits-badge" src="https://hits.sh/beyramame.github.io/ebtedaiei.svg?style=flat&amp;label=%20&amp;color=0F5C5C" alt="شمارنده‌ی بازدید کل سایت" height="20" loading="lazy" decoding="async">
-            </a>
+            <span class="footer-visits-count" id="total-visits" dir="ltr" aria-live="polite" aria-label="در حال بارگذاری تعداد بازدید کل">…</span>
           </div>
           <div class="footer-visits">
             <span class="footer-visits-label">بازدیدکننده یکتا</span>
@@ -2520,54 +2500,88 @@
 
   <script>
     (function () {
-      var el = document.getElementById('unique-visits');
-      if (!el) return;
-
-      var key = 'ebtedaiei_visited';
-      var base = 'https://abacus.jasoncameron.dev';
-      var path = '/beyramame.github.io/ebtedaiei-unique';
-      var visited = false;
+      var adminKey = 'ebtedaiei_admin';
+      var visitedKey = 'ebtedaiei_visited';
+      var hasAdminParam = false;
 
       try {
-        visited = window.localStorage.getItem(key) === '1';
+        hasAdminParam = new URLSearchParams(window.location.search).get('admin') === '1';
       } catch (e) {
-        visited = false;
+        hasAdminParam = /(?:^|[?&])admin=1(?:&|$)/.test(window.location.search);
       }
 
-      var url = base + (visited ? '/get' : '/hit') + path;
+      function readFlag(key) {
+        try {
+          return window.localStorage.getItem(key) === '1';
+        } catch (e) {
+          return false;
+        }
+      }
 
-      function saveVisited() {
+      function saveFlag(key) {
         try {
           window.localStorage.setItem(key, '1');
         } catch (e) {}
       }
 
-      function render(data) {
-        if (data && typeof data.value === 'number' && isFinite(data.value)) {
-          el.textContent = String(data.value);
-          el.setAttribute('aria-label', data.value + ' بازدیدکننده یکتا');
-          return true;
-        }
-        return false;
+      if (hasAdminParam) {
+        saveFlag(adminKey);
+        saveFlag(visitedKey);
       }
 
-      fetch(url, { cache: 'no-store' })
-        .then(function (res) {
-          if (visited && res.status === 404) {
-            return { value: 0 };
+      var isAdmin = hasAdminParam || readFlag(adminKey);
+      var visited = isAdmin || readFlag(visitedKey);
+      var base = 'https://abacus.jasoncameron.dev';
+
+      function loadCounter(id, path, useGet, label, unavailableText, onSuccess) {
+        var el = document.getElementById(id);
+        if (!el) return;
+
+        var url = base + (useGet ? '/get' : '/hit') + path;
+
+        fetch(url, { cache: 'no-store' })
+          .then(function (res) {
+            if (useGet && res.status === 404) {
+              return { value: 0 };
+            }
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+          })
+          .then(function (data) {
+            if (data && typeof data.value === 'number' && isFinite(data.value)) {
+              el.textContent = String(data.value);
+              el.setAttribute('aria-label', data.value + ' ' + label + (isAdmin ? ' (فقط‌خواندنی)' : ''));
+              if (onSuccess) onSuccess(data.value);
+            } else {
+              throw new Error('Invalid counter response');
+            }
+          })
+          .catch(function () {
+            el.textContent = '—';
+            el.setAttribute('aria-label', unavailableText);
+          });
+      }
+
+      loadCounter(
+        'total-visits',
+        '/beyramame.github.io/ebtedaiei-total',
+        isAdmin,
+        'بازدید کل',
+        'تعداد بازدید کل در دسترس نیست'
+      );
+
+      loadCounter(
+        'unique-visits',
+        '/beyramame.github.io/ebtedaiei-unique',
+        visited,
+        'بازدیدکننده یکتا',
+        'تعداد بازدیدکننده یکتا در دسترس نیست',
+        function () {
+          if (!visited) {
+            saveFlag(visitedKey);
           }
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          return res.json();
-        })
-        .then(function (data) {
-          if (render(data) && !visited) {
-            saveVisited();
-          }
-        })
-        .catch(function () {
-          el.textContent = '—';
-          el.setAttribute('aria-label', 'تعداد بازدیدکننده یکتا در دسترس نیست');
-        });
+        }
+      );
     })();
   </script>
 </body>
