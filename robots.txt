@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
 Sitemap: https://ebtedaiei.github.io/sitemap.xml
